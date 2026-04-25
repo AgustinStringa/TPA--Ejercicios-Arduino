@@ -1,6 +1,3 @@
-// C++ code
-//
-
 int PIN_LED = 4;
 int PIN_BUZZER = 8;
 int delayShort = 500;

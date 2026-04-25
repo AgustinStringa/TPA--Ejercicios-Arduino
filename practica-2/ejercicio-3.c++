@@ -1,4 +1,3 @@
-// C++ code para Arduino
 // Función que activa LEDs en pines especificados con espera entre ellos
 
 int par1[] = {4, 7};
