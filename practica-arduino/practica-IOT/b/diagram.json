@@ -1,0 +1,98 @@
+{
+    "version": 1,
+    "author": "IoT Practica 2 - ESP32 Gateway",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-devkit-c-v4",
+            "id": "esp",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "dht",
+            "top": -162.9,
+            "left": 148.2,
+            "attrs": {
+                "temperature": "24",
+                "humidity": "60"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": 226.8,
+            "left": 109.4,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 206,
+            "left": 124,
+            "rotate": 90,
+            "attrs": {
+                "value": "220"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp:3V3",
+            "dht:VCC",
+            "red",
+            []
+        ],
+        [
+            "esp:21",
+            "dht:SDA",
+            "blue",
+            []
+        ],
+        [
+            "esp:GND.1",
+            "dht:GND",
+            "black",
+            []
+        ],
+        [
+            "esp:D2",
+            "r1:1",
+            "orange",
+            []
+        ],
+        [
+            "r1:2",
+            "led1:A",
+            "orange",
+            []
+        ],
+        [
+            "led1:C",
+            "esp:GND.2",
+            "black",
+            []
+        ],
+        [
+            "esp:TX",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "esp:RX",
+            "$serialMonitor:TX",
+            "",
+            []
+        ]
+    ],
+    "serialMonitor": {
+        "display": "terminal",
+        "newline": "lf"
+    },
+    "dependencies": {}
+}

@@ -1,0 +1,86 @@
+{
+    "version": 1,
+    "author": "IoT Practica 1 - Arduino Controlador",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "wokwi-arduino-uno",
+            "id": "arduino",
+            "top": 80,
+            "left": 60,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "dht",
+            "top": 40,
+            "left": 320,
+            "attrs": {
+                "temperature": "24",
+                "humidity": "60"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led_tx",
+            "top": 220,
+            "left": 320,
+            "attrs": {
+                "color": "green"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 264,
+            "left": 320,
+            "attrs": {
+                "value": "220"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "arduino:5V",
+            "dht:VCC",
+            "red",
+            []
+        ],
+        [
+            "arduino:4",
+            "dht:SDA",
+            "blue",
+            []
+        ],
+        [
+            "arduino:GND.1",
+            "dht:GND",
+            "black",
+            []
+        ],
+        [
+            "arduino:2",
+            "r1:1",
+            "green",
+            []
+        ],
+        [
+            "r1:2",
+            "led_tx:A",
+            "green",
+            []
+        ],
+        [
+            "led_tx:C",
+            "arduino:GND.2",
+            "black",
+            []
+        ]
+    ],
+    "dependencies": {
+        "serialMonitor": {
+            "display": "terminal",
+            "newline": "lf"
+        }
+    }
+}
